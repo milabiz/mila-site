@@ -1,4 +1,6 @@
 ---
+import { servicePages } from '../data/service-pages';
+
 interface Props {
   title: string;
   description?: string;
@@ -12,6 +14,38 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const abs = (path: string) => new URL(path, Astro.site).href;
+
+/**
+ * Business details for search engines and AI assistants. A data block, not a
+ * script, so the CSP's script-src does not apply to it.
+ */
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': abs('/#org'),
+  name: 'Mila Business Solutions LLC',
+  url: abs('/'),
+  logo: abs('/logo.svg'),
+  image: abs('/default-og.png'),
+  email: 'admin@milabiz.com',
+  description:
+    'Technology help for small businesses: AI training, custom software, websites, IT setup, problem solving, automation and database work.',
+  areaServed: 'Greater Philadelphia',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: servicePages.map((p) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        '@id': `${abs(`/services/${p.slug}/`)}#service`,
+        name: p.name,
+        url: abs(`/services/${p.slug}/`),
+      },
+    })),
+  },
+};
 ---
 
 <meta charset="UTF-8" />
@@ -32,3 +66,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={new URL(image, Astro.site)} />
+
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+/>

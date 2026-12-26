@@ -3,6 +3,13 @@
 > AI automation built on solid data foundations. We help small and mid-sized businesses replace slow, manual, or unreliable work with AI agents, automated reporting, and well-engineered data platforms.
 
 ## Services
+Service area: Greater Philadelphia, on-site and remote.
+
+- [AI training](https://milabiz.com/services/ai-training/): hands-on ChatGPT, Claude, Gemini and Copilot training for small teams
+- [Custom software and changes](https://milabiz.com/services/custom-software/): new business tools, plus fixes, reports and connections for existing software
+- [Websites](https://milabiz.com/services/websites/): small business sites, repairs and working contact forms
+- [IT setup and infrastructure](https://milabiz.com/services/it-setup/): Wi-Fi, computers, email, backups, cloud and security basics
+- [Technology problem solving](https://milabiz.com/services/technology-problem-solving/): finding the cause of slow, broken or confusing systems
 - [Services](https://milabiz.com/services): AI Automation & Agents, AI on Your Own Data, Data Platform Engineering
 - [SQL Performance Review demo](https://milabiz.com/demo): paste a slow SQL query, get a plain-English review with index and rewrite suggestions
 

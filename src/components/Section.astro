@@ -43,13 +43,12 @@ const hasHead = Boolean(title || eyebrow || lead);
     {
       hasHead && (
         <div
-          class="section__head reveal"
-          style={center ? 'text-align:center;' : undefined}
+          class:list={['section__head reveal', center && 'ta-center']}
         >
           {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-          {title && <h2 style={eyebrow ? 'margin-top:var(--space-3);' : undefined}>{title}</h2>}
+          {title && <h2 class={eyebrow ? 'mt-3' : undefined}>{title}</h2>}
           {lead && (
-            <p class="lead" style={center ? 'margin-inline:auto;' : undefined}>
+            <p class:list={['lead', center && 'mx-auto']}>
               {lead}
             </p>
           )}
