@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
+import Card from '../components/Card.astro';
+import { servicePages, serviceArea } from '../data/service-pages';
 
 const services = [
   {
@@ -56,21 +58,41 @@ const services = [
 
 <BaseLayout
   title="Services — Mila Business Solutions LLC"
-  description="AI automation, document intelligence, database engineering, and systems integration — built on data foundations solid enough to trust."
+  description="AI training, custom software, websites, IT setup, problem solving, automation and database work for small businesses. Greater Philadelphia, on-site and remote."
 >
   <Section narrow>
     <div class="reveal">
       <p class="eyebrow">Services</p>
-      <h1 style="margin-top:var(--space-3);">Four things we do well</h1>
+      <h1 style="margin-top:var(--space-3);">Technology help for small businesses</h1>
       <p class="lead" style="margin-top:var(--space-4);">
-        Listed in the order clients usually ask for them — roughly the reverse
-        of the order they usually need them. AI automation is what gets
-        requested; the data foundation underneath decides whether it works.
+        From a new office's Wi-Fi to software built for the way you work. Start
+        with whatever is bothering you most.
       </p>
+      <p class="muted" style="margin-top:var(--space-4);">{serviceArea}</p>
     </div>
   </Section>
 
   <Section tight>
+    <div class="grid grid--2">
+      {
+        servicePages.map((p) => (
+          <Card title={p.name} href={`/services/${p.slug}/`}>
+            {p.card}
+          </Card>
+        ))
+      }
+      <Card title="Automation and data" href="#automation">
+        Repeated work that runs itself, documents turned into data, and reports
+        you can trust.
+      </Card>
+    </div>
+  </Section>
+
+  <Section
+    id="automation"
+    title="Automation and data, in depth"
+    lead="AI automation is what usually gets requested. The data underneath decides whether it works."
+  >
     <div class="services">
       {
         services.map((service, i) => (
@@ -146,7 +168,6 @@ const services = [
     font-size: var(--text-2xl);
     font-weight: 700;
     color: var(--c-accent);
-    opacity: 0.5;
     line-height: 1;
     padding-top: 0.35rem;
   }

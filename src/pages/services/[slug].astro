@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Card from '../../components/Card.astro';
+import { servicePages, serviceArea } from '../../data/service-pages';
+
+export function getStaticPaths() {
+  return servicePages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const others = servicePages.filter((p) => p.slug !== page.slug);
+const url = new URL(`/services/${page.slug}/`, Astro.site).href;
+const org = { '@id': new URL('/#org', Astro.site).href };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: page.name,
+      description: page.description,
+      url,
+      provider: org,
+      areaServed: 'Greater Philadelphia',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: page.faq.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={`${page.title} | Mila Business Solutions`} description={page.description}>
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+  />
+
+  <Section narrow>
+    <p class="eyebrow"><a href="/services/">Services</a></p>
+    <h1 style="margin-top:var(--space-3);">{page.h1}</h1>
+    <p class="lead" style="margin-top:var(--space-4);">{page.lead}</p>
+    <p class="muted" style="margin-top:var(--space-4);">{serviceArea}</p>
+    <p style="margin-top:var(--space-6);">
+      <a class="btn btn--primary btn--lg" href="/contact/">Tell us what you need</a>
+    </p>
+  </Section>
+
+  <Section sunken>
+    <div class="grid grid--2">
+      <div>
+        <h2>Is this you?</h2>
+        <ul class="points">{page.forYou.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div>
+        <h2>What you get</h2>
+        <ul class="points">{page.get.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="How it works">
+    <ol class="grid grid--3 steps">
+      {
+        page.steps.map((step, i) => (
+          <li>
+            <h3>
+              {i + 1}. {step.title}
+            </h3>
+            <p class="muted">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section sunken narrow title="What it costs">
+    <p class="price">{page.price}</p>
+    <p>{page.priceNote}</p>
+    <p class="muted" style="margin-top:var(--space-5);">
+      <strong>Good to know:</strong> {page.limits}
+    </p>
+  </Section>
+
+  <Section narrow title="Common questions">
+    <dl class="faq">
+      {
+        page.faq.map(({ q, a }) => (
+          <div>
+            <dt>{q}</dt>
+            <dd>{a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p style="margin-top:var(--space-7);">
+      <a class="btn btn--primary btn--lg" href="/contact/">Ask us a question</a>
+    </p>
+  </Section>
+
+  <Section sunken title="Other ways we help">
+    <div class="grid grid--2">
+      {
+        others.map((p) => (
+          <Card title={p.name} href={`/services/${p.slug}/`}>
+            {p.card}
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .points {
+    margin: var(--space-4) 0 0;
+    padding-left: var(--space-5);
+    display: grid;
+    gap: var(--space-3);
+    color: var(--c-fg-muted);
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .steps p {
+    margin-top: var(--space-2);
+  }
+
+  .price {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    margin-bottom: var(--space-2);
+  }
+
+  .faq {
+    margin: 0;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .faq dt {
+    font-size: var(--text-lg);
+    font-weight: 650;
+  }
+
+  .faq dd {
+    margin: var(--space-2) 0 0;
+    color: var(--c-fg-muted);
+  }
+</style>

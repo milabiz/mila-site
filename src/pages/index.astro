@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { servicePages } from '../data/service-pages';
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
 import ProblemChooser from '../components/ProblemChooser.astro';
@@ -292,24 +293,19 @@ Terms  Net 30
   <Section
     sunken
     title="What we do"
-    lead="Four practice areas. The last one is the foundation the first three depend on."
+    lead="Practical technology help for small businesses in Greater Philadelphia, on-site and remote."
   >
     <div class="grid grid--2">
-      <Card title="AI Automation & Agents" class="reveal">
-        Scheduled agents and workflows that run unattended — and know when to
-        escalate to a human instead of guessing.
-      </Card>
-      <Card title="AI on Your Own Data" class="reveal">
-        Document and transcript intelligence, retrieval over your own content,
-        and structured extraction that lands in real database tables.
-      </Card>
-      <Card title="Data Platform Engineering" class="reveal">
-        Schema design, query optimisation, migrations, and reporting layers.
-        The unglamorous work that decides whether the rest is possible.
-      </Card>
-      <Card title="Integration & Internal Tools" class="reveal">
-        Dashboards, APIs, and internal applications that connect systems which
-        were never designed to talk to each other.
+      {
+        servicePages.map((p) => (
+          <Card title={p.name} href={`/services/${p.slug}/`}>
+            {p.card}
+          </Card>
+        ))
+      }
+      <Card title="Automation and data" href="/services/#automation">
+        Repeated work that runs itself, documents turned into data, and reports
+        you can trust.
       </Card>
     </div>
     <p style="margin-top:var(--space-6);">
