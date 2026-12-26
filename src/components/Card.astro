@@ -26,9 +26,9 @@ const Tag = href ? 'a' : 'div';
   class:list={[
     'card',
     (interactive || href) && 'card--interactive',
+    href && 'card--link',
     className,
   ]}
-  style={href ? 'text-decoration:none; color:inherit; display:block;' : undefined}
 >
   {title && <h3 class="card__title">{title}</h3>}
   <div class="card__body">

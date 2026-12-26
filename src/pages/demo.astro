@@ -11,12 +11,12 @@ import SqlReview from '../components/SqlReview.astro';
   <Section narrow>
     <div class="reveal">
       <p class="eyebrow">Live tool</p>
-      <h1 style="margin-top:var(--space-3);">SQL Performance Review</h1>
-      <p class="lead" style="margin-top:var(--space-4);">
+      <h1 class="mt-3">SQL Performance Review</h1>
+      <p class="lead mt-4">
         Paste a query that feels slow. You'll get a plain-English read on what's
         likely hurting it, which indexes would help, and a suggested rewrite.
       </p>
-      <p class="muted" style="margin-top:var(--space-4);">
+      <p class="muted mt-4">
         This is a review, not a guarantee. Without your execution plan, table
         sizes, and existing indexes, no tool can truly <em>optimise</em> a query
         &mdash; so this one doesn't claim to. Add your schema definitions and the
@@ -33,7 +33,7 @@ import SqlReview from '../components/SqlReview.astro';
     <div class="grid grid--2">
       <div>
         <h3>Good at</h3>
-        <ul class="muted" style="margin-top:var(--space-3); padding-left:var(--space-5);">
+        <ul class="muted mt-3 pl-5">
           <li>Spotting predicates that stop an index being used</li>
           <li>Finding per-row work that could be done once</li>
           <li>Proposing a covering index from supplied DDL</li>
@@ -42,7 +42,7 @@ import SqlReview from '../components/SqlReview.astro';
       </div>
       <div>
         <h3>Can't do</h3>
-        <ul class="muted" style="margin-top:var(--space-3); padding-left:var(--space-5);">
+        <ul class="muted mt-3 pl-5">
           <li>See your execution plan, row counts, or data distribution</li>
           <li>Know which indexes you already have, unless you paste them</li>
           <li>Account for your hardware, contention, or statistics</li>
@@ -50,7 +50,7 @@ import SqlReview from '../components/SqlReview.astro';
         </ul>
       </div>
     </div>
-    <p class="muted" style="margin-top:var(--space-6);">
+    <p class="muted mt-6">
       That list is the honest version. If the second column is where your real
       problem lives, that's the work we do with clients directly &mdash;
       <a href="/contact/">get in touch</a>.

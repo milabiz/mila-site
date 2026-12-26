@@ -1019,3 +1019,23 @@ pre[class*='language-'] {
     transform: none;
   }
 }
+
+/* ===== Utilities =====
+   The CSP blocks inline style attributes in production (dev does not enforce
+   it), so one-off spacing uses these classes instead of style="". */
+.card--link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.mt-0 { margin-top: 0; }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-5 { margin-top: var(--space-5); }
+.mt-6 { margin-top: var(--space-6); }
+.mt-7 { margin-top: var(--space-7); }
+.ml-3 { margin-left: var(--space-3); }
+.pl-5 { padding-left: var(--space-5); }
+.mx-auto { margin-inline: auto; }
+.mw-none { max-width: none; }
+.ta-center { text-align: center; }
